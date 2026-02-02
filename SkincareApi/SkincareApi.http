@@ -1,0 +1,6 @@
+@SkincareApi_HostAddress = http://localhost:5102
+
+GET {{SkincareApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

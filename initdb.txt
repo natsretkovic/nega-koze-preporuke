@@ -1,0 +1,97 @@
+
+CREATE (masna:TipKoze {naziv: 'Masna'})
+CREATE (suva:TipKoze {naziv: 'Suva'})
+CREATE (kombinovana:TipKoze {naziv: 'Kombinovana'})
+CREATE (normalna:TipKoze {naziv: 'Normalna'})
+
+CREATE (zrela:StanjeKoze {naziv: 'Zrela'})
+CREATE (osetljiva:StanjeKoze {naziv: 'Osetljiva'})
+CREATE (dehidrirana:StanjeKoze {naziv: 'Dehidrirana'})
+CREATE (hiperpigmentacije:StanjeKoze {naziv: 'Hiperpigmentacije'})
+CREATE (tekstura:StanjeKoze {naziv: 'Tekstura'})
+CREATE (akne:StanjeKoze {naziv: 'Akne'})
+CREATE (bore:StanjeKoze {naziv: 'Bore'})
+CREATE (ostecena:StanjeKoze {naziv: 'Ostecena'})
+
+CREATE (salicilna:Sastojak {naziv: 'Salicilna Kiselina', tip: 'BHA'})
+CREATE (retinol:Sastojak {naziv: 'Retinol', tip: 'Vitamin A'})
+CREATE (hijaluron:Sastojak {naziv: 'Hijaluronska Kiselina', tip: 'Humektant'})
+CREATE (ulje:Sastojak {naziv: 'Mineralno Ulje', tip: 'Okluziv'})
+CREATE (glikolna:Sastojak {naziv: 'Glikolna kiselina', tip: 'AHA', opis: 'Piling površinskog sloja'})
+CREATE (mlecna:Sastojak {naziv: 'Mlečna kiselina', tip: 'AHA', opis: 'Blagi piling i hidratacija'})
+CREATE (azelaicna:Sastojak {naziv: 'Azelaična kiselina', tip: 'Dikarbonska', opis: 'Smiruje crvenilo i akne'})
+CREATE (niacinamid:Sastojak {naziv: 'Niacinamid', tip: 'Vitamin B3', opis: 'Regulacija sebuma i barijera'})
+CREATE (peptidi:Sastojak {naziv: 'Peptidi', tip: 'Proteini', opis: 'Zatezanje kože i kolagen'})
+CREATE (vitC:Sastojak {naziv: 'Vitamin C', tip: 'Antioksidans', opis: 'Posvetljivanje i sjaj'})
+CREATE (pantenol:Sastojak {naziv: 'Pantenol', tip: 'Provitamin B5', opis: 'Regeneracija i umirivanje'})
+CREATE (skvalan:Sastojak {naziv: 'Skvalan', tip: 'Lipid', opis: 'Lagana hidratacija bez čepa pore'})
+CREATE (ovasi:Sastojak {naziv: 'Ekstrakt ovsa', tip: 'Biljni ekstrakt', opis: 'Smanjuje svrab i iritaciju'})
+CREATE (cink:Sastojak {naziv: 'Cink Oksid', tip: 'Mineral', opis: 'UV zaštita i smirivanje upala'})
+CREATE (ceramidi:Sastojak {naziv: 'Ceramidi', tip: 'Lipid', opis: 'Obnavljanje kožne barijere i hidratacija'})
+
+
+CREATE (linalool:Sastojak {naziv: 'Linalool', tip: 'Mirisni sastojak'})
+CREATE (limonene:Sastojak {naziv: 'Limonene', tip: 'Mirisni sastojak'})
+CREATE (eugenol:Sastojak {naziv: 'Eugenol', tip: 'Mirisni sastojak'})
+CREATE (paraben:Sastojak {naziv: 'Methylparaben', tip: 'Konzervans'})
+CREATE (phenoxy:Sastojak {naziv: 'Phenoxyethanol', tip: 'Konzervans'})
+CREATE (oxy:Sastojak {naziv: 'Oxybenzone', tip: 'UV Filter'})
+CREATE (propylen:Sastojak {naziv: 'Propylene Glycol', tip: 'Rastvarač'})
+
+CREATE (lrp1:Proizvod {id:'lrp1', naziv:'Effaclar Duo+', brend:'La Roche Posay', tip:'Krema'})
+CREATE (lrp2:Proizvod {id:'lrp2', naziv:'Cicaplast Baume B5', brend:'La Roche Posay', tip:'Balzam'})
+CREATE (lrp3:Proizvod {id:'lrp3', naziv:'Toleriane Sensitive', brend:'La Roche Posay', tip:'Krema'})
+CREATE (lrp4:Proizvod {id:'lrp4', naziv:'Anthelios UVMune 400', brend:'La Roche Posay', tip:'SPF'})
+CREATE (lrp5:Proizvod {id:'lrp5', naziv:'Effaclar Gel', brend:'La Roche Posay', tip:'Umivalica'})
+
+CREATE (euc1:Proizvod {id:'euc1', naziv:'DermoPure Gel', brend:'Eucerin', tip:'Umivalica'})
+CREATE (euc2:Proizvod {id:'euc2', naziv:'Hyaluron-Filler', brend:'Eucerin', tip:'Serum'})
+CREATE (euc3:Proizvod {id:'euc3', naziv:'Sun Oil Control SPF 50+', brend:'Eucerin', tip:'SPF'})
+CREATE (euc5:Proizvod {id:'euc5', naziv:'DermoPure Serum', brend:'Eucerin', tip:'Serum'})
+
+CREATE (cv1:Proizvod {id:'cv1', naziv:'Hydrating Cleanser', brend:'CeraVe', tip:'Umivalica'})
+CREATE (cv2:Proizvod {id:'cv2', naziv:'SA Smoothing Cleanser', brend:'CeraVe', tip:'Umivalica'})
+CREATE (cv3:Proizvod {id:'cv3', naziv:'Moisturising Cream', brend:'CeraVe', tip:'Krema'})
+CREATE (cv5:Proizvod {id:'cv5', naziv:'Resurfacing Retinol Serum', brend:'CeraVe', tip:'Serum'})
+CREATE (cv8:Proizvod {id:'cv8', naziv:'Vitamin C Serum', brend:'CeraVe', tip:'Serum'})
+
+CREATE (vic1:Proizvod {id:'vic1', naziv:'Mineral 89', brend:'Vichy', tip:'Serum'})
+CREATE (vic3:Proizvod {id:'vic3', naziv:'Liftactiv Supreme Vitamin C', brend:'Vichy', tip:'Serum'})
+
+CREATE 
+  (salicilna)-[:RESAVA]->(akne),
+  (salicilna)-[:RESAVA]->(tekstura),
+  (retinol)-[:RESAVA]->(bore),
+  (retinol)-[:RESAVA]->(hiperpigmentacije),
+  (niacinamid)-[:RESAVA]->(akne),
+  (vitC)-[:RESAVA]->(hiperpigmentacije),
+  (hijaluron)-[:RESAVA]->(dehidrirana),
+  (pantenol)-[:RESAVA]->(osetljiva),
+  (pantenol)-[:RESAVA]->(ostecena),
+  (ceramidi)-[:RESAVA]->(ostecena),
+  (ceramidi)-[:RESAVA]->(dehidrirana),
+  (skvalan)-[:RESAVA]->(dehidrirana),
+  (azelaicna)-[:RESAVA]->(akne),
+  (peptidi)-[:RESAVA]->(bore),
+  (cink)-[:RESAVA]->(akne),
+
+  (ulje)-[:LOSE_ZA]->(masna),
+  (salicilna)-[:LOSE_ZA]->(suva),
+  (glikolna)-[:LOSE_ZA]->(suva)
+
+CREATE
+  (lrp1)-[:SADRZI]->(salicilna),
+  (lrp1)-[:SADRZI]->(niacinamid),
+  (lrp2)-[:SADRZI]->(pantenol),
+  (lrp2)-[:SADRZI]->(cink),
+  (euc1)-[:SADRZI]->(salicilna),
+  (euc2)-[:SADRZI]->(hijaluron),
+  (cv2)-[:SADRZI]->(salicilna),
+  (cv2)-[:SADRZI]->(ceramidi),
+  (cv3)-[:SADRZI]->(ceramidi),
+  (cv3)-[:SADRZI]->(hijaluron),
+  (cv5)-[:SADRZI]->(retinol),
+  (cv5)-[:SADRZI]->(ceramidi),
+  (vic1)-[:SADRZI]->(hijaluron)
+
+RETURN *
