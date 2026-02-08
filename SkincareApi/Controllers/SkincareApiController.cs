@@ -44,7 +44,7 @@ namespace SkincareApi.Controllers
             {
                 var batch = _redis.CreateBatch();
                 string key = $"nedavnoPogledano:{userId}";
-
+                _ = batch.SortedSetIncrementAsync("trending_proizvodi", id, 1);
                 _ = batch.ListRemoveAsync(key, id);
                 _ = batch.ListLeftPushAsync(key, id);
                 _ = batch.ListTrimAsync(key, 0, 4);
@@ -275,8 +275,33 @@ namespace SkincareApi.Controllers
 
             return Ok(rezultati);
         }
+        [HttpGet("trending")]
+        public async Task<ActionResult<List<Proizvod>>> GetTrendingProizvodi()
+        {
+            var topIds = await _redis.SortedSetRangeByRankAsync("trending_proizvodi", 0, 9, Order.Descending);
+
+            if (topIds.Length == 0)
+            {
+                return Ok(new List<Proizvod>());
+            }
+
+            var ids = topIds.Select(x => x.ToString()).ToList();
+
+            var client = await _service.GetClientAsync();
+            var rezultati = await client.Cypher
+                .Match("(p:Proizvod)")
+                .Where("p.id IN $ids")
+                .WithParam("ids", ids)
+                .Return(p => p.As<Proizvod>())
+                .ResultsAsync;
+
+            var sortiraniRezultati = ids
+                .Select(id => rezultati.FirstOrDefault(p => p.Id == id))
+                .Where(p => p != null)
+                .ToList();
+
+            return Ok(sortiraniRezultati);
+        }
     }
-
-
 
 }

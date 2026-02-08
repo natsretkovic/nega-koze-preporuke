@@ -6374,11 +6374,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\nsret\\Desktop\\SkincareApi\\SkincareApi.csproj",
+      "projectUniqueName": "C:\\Users\\nsret\\Desktop\\nega-koze-preporuke\\SkincareApi\\SkincareApi.csproj",
       "projectName": "SkincareApi",
-      "projectPath": "C:\\Users\\nsret\\Desktop\\SkincareApi\\SkincareApi.csproj",
+      "projectPath": "C:\\Users\\nsret\\Desktop\\nega-koze-preporuke\\SkincareApi\\SkincareApi.csproj",
       "packagesPath": "C:\\Users\\nsret\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\nsret\\Desktop\\SkincareApi\\obj\\",
+      "outputPath": "C:\\Users\\nsret\\Desktop\\nega-koze-preporuke\\SkincareApi\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

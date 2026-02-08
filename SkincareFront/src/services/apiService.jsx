@@ -189,5 +189,18 @@ export const apiService = {
             console.log(error);
             return [];
         }
+    },
+    getTrendingProducts: async () => {
+      try {
+        const response = await fetch(`${Api_url}/trending`);
+        if(!response.ok) throw new Error("Nije u redu trending")
+          return await response.json();
+
+      }
+      catch(error){
+        console.log(error);
+        return [];
+      }
+
     }
 };

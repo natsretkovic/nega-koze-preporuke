@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "NYdzuHIDNcU=",
+  "dgSpecHash": "rJt6g3Mu4pQ=",
   "success": true,
-  "projectFilePath": "C:\\Users\\nsret\\Desktop\\SkincareApi\\SkincareApi.csproj",
+  "projectFilePath": "C:\\Users\\nsret\\Desktop\\nega-koze-preporuke\\SkincareApi\\SkincareApi.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\nsret\\.nuget\\packages\\dotnetenv\\3.1.1\\dotnetenv.3.1.1.nupkg.sha512",
     "C:\\Users\\nsret\\.nuget\\packages\\messagepack\\2.5.108\\messagepack.2.5.108.nupkg.sha512",

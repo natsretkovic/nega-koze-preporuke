@@ -16,6 +16,7 @@ export default function Navbar() {
         <span onClick={() => navigate('/search-products')} style={linkItem}>Pretrazi proizvode</span>
         <span onClick={() => navigate('/recommendations')} style={linkItem}>Personalizovana preporuka</span>
         <span onClick={() => navigate('/chat')} style={linkItem}>Poruke</span>
+        <span onClick={() => navigate('/trending')} style={linkItem}>Proizvodi u trendu</span>
       </div>
       <button onClick={handleLogout} style={logoutBtn}>Odjavi se</button>
     </nav>

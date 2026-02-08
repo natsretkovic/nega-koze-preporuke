@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import * as signalR from '@microsoft/signalr';
 import { apiService } from '../services/apiService';
 import Navbar from '../components/navbar';
+import { supabase } from '../services/supabaseClient';
 
 export default function Chat({ mojId }) {
     const { partnerId } = useParams();
@@ -14,7 +15,7 @@ export default function Chat({ mojId }) {
     const scrollRef = useRef(null);
     const [editingMessageId, setEditingMessageId] = useState(null);
     const [editInput, setEditInput] = useState("");
-    
+
 
     useEffect(() => {
         if (scrollRef.current) {
@@ -41,7 +42,6 @@ export default function Chat({ mojId }) {
 
     useEffect(() => {
         let isMounted = true;
-
         const newConnection = new signalR.HubConnectionBuilder()
             .withUrl("http://localhost:5102/chat", {
                 withCredentials: true
@@ -95,7 +95,29 @@ export default function Chat({ mojId }) {
             if (mojId) {
                 try {
                     const data = await apiService.getUserChats(mojId);
-                    setSidebarChats(data);
+                    const partnerIds = data.map(c => c.chatId.split("_").find(id => id !== mojId));
+
+                    const { data: users, error } = await supabase
+                        .from('users') 
+                        .select('id, username')
+                        .in('id', partnerIds);
+
+                    if (error) throw error;
+
+                    const namesMap = users.reduce((acc, user) => {
+                        acc[user.id] = user.username;
+                        return acc;
+                    }, {});
+
+                    const enriched = data.map(c => {
+                        const pId = c.chatId.split("_").find(id => id !== mojId);
+                        return {
+                            ...c,
+                            displayName: namesMap[pId] || "Korisnik " + pId.substring(0, 5)
+                        };
+                    });
+
+                    setSidebarChats(enriched);
                 } catch (err) {
                     console.error("Greška kod sidebara", err);
                 }
@@ -123,10 +145,6 @@ export default function Chat({ mojId }) {
         }
     };
 
-    const formatName = (chatId) => {
-        const id = chatId.split("_").find(x => x !== mojId) || "Sistem";
-        return "Korisnik " + id.substring(0, 5);
-    };
     const deleteMessage = async (porId) => {
         if (connection.current) {
             try {
@@ -161,13 +179,13 @@ export default function Chat({ mojId }) {
                         <div key={c.chatId} onClick={() => selectChat(c)}
                             style={{ ...chatItemStyle, background: activeChat?.chatId === c.chatId ? '#eff6ff' : 'transparent' }}>
                             <div>
-                            <div style={{ fontWeight: '600', color: '#1e293b' }}>
-                                {formatName(c.chatId)}
+                                <div style={{ fontWeight: '600', color: '#1e293b' }}>
+                                    {c.displayName}
+                                </div>
+                                <div style={lastMsgStyle}>
+                                    {c.poslednjaPoruka || "Započni razgovor"}
+                                </div>
                             </div>
-                            <div style={lastMsgStyle}>
-                                {c.poslednjaPoruka || "Započni razgovor"}
-                            </div>
-                        </div>
                         </div>
                     ))}
                 </div>
@@ -179,7 +197,7 @@ export default function Chat({ mojId }) {
                                 {messages.map((m, idx) => (
                                     <div key={idx} style={{ ...messageRowStyle, justifyContent: m.senderId === mojId ? 'flex-end' : 'flex-start' }}>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                            
+
                                             {m.senderId === mojId && editingMessageId !== m.id && (
                                                 <div style={{ display: 'flex', gap: '5px', fontSize: '14px', cursor: 'pointer' }}>
                                                     <span onClick={() => pokreniEdit(m)}>✏️</span>
@@ -194,8 +212,8 @@ export default function Chat({ mojId }) {
                                             }}>
                                                 {editingMessageId === m.id ? (
                                                     <div style={{ display: 'flex', gap: '5px' }}>
-                                                        <input 
-                                                            value={editInput} 
+                                                        <input
+                                                            value={editInput}
                                                             onChange={(e) => setEditInput(e.target.value)}
                                                             style={{ border: 'none', borderRadius: '4px', padding: '2px' }}
                                                         />

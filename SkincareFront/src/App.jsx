@@ -10,6 +10,7 @@ import SearchProducts from './pages/search-products';
 import ProductDetails from './pages/product-info';
 import Recommendations from './pages/recommend';
 import Chat from './pages/messages';
+import Trending from './pages/trending';
 
 function App() {
   const [session, setSession] = useState(null);
@@ -36,8 +37,8 @@ function App() {
         <Route path="/search-products" element={< SearchProducts />} />
         <Route path="/product-info/:id" element={<ProductDetails />} />
         <Route path="/recommendations" element={<Recommendations />} />
-        <Route path="/chat/:partnerId?" element={<Chat mojId={session?.user?.id} />} 
-        />
+        <Route path="/chat/:partnerId?" element={<Chat mojId={session?.user?.id} />} />
+        <Route path="/trending" element={<Trending/>}/>
       </Routes>
     </Router>
   );

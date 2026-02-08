@@ -6,6 +6,14 @@
 **/dist/
 **/build/
 
+**/bin/
+**/obj/
+*.exe
+*.dll
+*.pdb
+*.log
+*.vs/
+
 
 .DS_Store
 Thumbs.db

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SkincareApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eb9ee93d46e5b64e1c732f0db046dae5777a0ece")]
 [assembly: System.Reflection.AssemblyProductAttribute("SkincareApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SkincareApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

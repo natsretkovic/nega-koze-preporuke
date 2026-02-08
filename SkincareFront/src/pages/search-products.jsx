@@ -78,7 +78,7 @@ export default function SearchProducts() {
             <div style={inputGroupStyle}>
               <div style={{ flex: 1 }}>
                 <Input 
-                  placeholder={searchType === 'naziv' ? "Unesite ime proizvoda" : "Unesite sastojak (npr. Retinol, vitamin C)..."}
+                  placeholder={searchType === 'naziv' ? "Unesite ime proizvoda" : "Unesite sastojak npr. Retinol, vitamin C"}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
