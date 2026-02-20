@@ -77,7 +77,22 @@ CREATE
 
   (ulje)-[:LOSE_ZA]->(masna),
   (salicilna)-[:LOSE_ZA]->(suva),
-  (glikolna)-[:LOSE_ZA]->(suva)
+  (glikolna)-[:LOSE_ZA]->(suva),
+  (retinol)-[:LOSE_ZA]->(osetljiva),
+  (retinol)-[:LOSE_ZA]->(suva),
+  (glikolna)-[:LOSE_ZA]->(osetljiva),
+  (salicilna)-[:LOSE_ZA]->(osetljiva),
+  (ulje)-[:LOSE_ZA]->(kombinovana),
+  (vitC)-[:LOSE_ZA]->(osetljiva),
+
+  (salicilna)-[:DOBRO_ZA]->(masna),
+  (retinol)-[:DOBRO_ZA]->(zrela),
+  (hijaluron)-[:DOBRO_ZA]->(dehidrirana),
+  (niacinamid)-[:DOBRO_ZA]->(masna),
+  (peptidi)-[:DOBRO_ZA]->(zrela),
+  (vitC)-[:DOBRO_ZA]->(hiperpigmentacije),
+  (pantenol)-[:DOBRO_ZA]->(osetljiva),
+  (skvalan)-[:DOBRO_ZA]->(suva)
 
 CREATE
   (lrp1)-[:SADRZI]->(salicilna),
@@ -92,6 +107,24 @@ CREATE
   (cv3)-[:SADRZI]->(hijaluron),
   (cv5)-[:SADRZI]->(retinol),
   (cv5)-[:SADRZI]->(ceramidi),
-  (vic1)-[:SADRZI]->(hijaluron)
+  (vic1)-[:SADRZI]->(hijaluron),
+  (lrp3)-[:SADRZI]->(pantenol),
+  (lrp3)-[:SADRZI]->(skvalan),
+  (lrp4)-[:SADRZI]->(cink),
+  (lrp4)-[:SADRZI]->(oxy),
+  (lrp5)-[:SADRZI]->(salicilna),
+  (lrp5)-[:SADRZI]->(niacinamid),
+  
+  (euc3)-[:SADRZI]->(cink),
+  (euc3)-[:SADRZI]->(vitC),
+  (euc5)-[:SADRZI]->(azelaicna),
+  (euc5)-[:SADRZI]->(niacinamid),
+  
+  (cv1)-[:SADRZI]->(hijaluron),
+  (cv1)-[:SADRZI]->(skvalan),
+  (cv8)-[:SADRZI]->(vitC),
+  
+  (vic3)-[:SADRZI]->(vitC),
+  (vic3)-[:SADRZI]->(peptidi)
 
 RETURN *

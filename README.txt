@@ -1,0 +1,7 @@
+Aplikacija koristi 3 baze podataka: Neo4j, Redis i Supabase. U opisu projekta je navedeno za šta se koriste Neo4j i Redis a Supabase sam koristila za čuvanje podataka i registrovanje/logovanje korisnika na aplikaciju, poslaću Vam na Teams-u api key i supabase url koje je potrebno uneti u .env fajlu u sklopu SkincareFront foldera sa nazivom VITE_SUPABASE_URL, VITE_SUPABASE_KEY (ili u supabaseClient fajl)
+Ostale baze su lokalno pokretane. Za unos podataka i kreiranja čvorova u Neo4j bazi sam priložila initdb.txt fajl. Front je pisan u React-u dovoljno je uraditi npm install a pokreće se sa komandom npm run dev. URL za chat pomoću signaR-a je hardkodovan i nalazi se u messages.rxjs. 
+Backend pisan u .net8.0 dotnet restore, dotnet run. Neo4j kredencijali su SkinacreApi->Configuration->Neo4jConfiguration, Redis radi na localhost:6379.
+
+Za potrebe zadatka sve apoteke i njihove proizvode sam čuvala u Redis bazi jer omogućava brzu pretragu po lokaciji i dostupnosti proizvoda.
+Iako Redis ne služi za ove stvari, ovde ga koristim kao primarni izvor podataka jer dataset nije veliki i fokus je na performansama (u realnom slučaju trebalo bi da se apoteke i proizvodi nalaze u nekoj sql bazi ali za demonstraciju ovoga sam se odlučila da budu u Redisu).
+Potrebno je onda napuniti i Redis bazu apotekama i dostupnim proizvodima, redisinit.txt

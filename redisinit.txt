@@ -1,0 +1,13 @@
+GEOADD apoteke:lokacije 21.8950 43.3210 "Benu Crveni Pevac"
+GEOADD apoteke:lokacije 21.8970 43.3220 "Apoteka Mediana"
+GEOADD apoteke:lokacije 21.8990 43.3230 "Galen Pharm Trg"
+GEOADD apoteke:lokacije 21.9010 43.3240 "Lilly Pobedina"
+GEOADD apoteke:lokacije 21.9030 43.3250 "Benu Delta"
+GEOADD apoteke:lokacije 21.9050 43.3260 "Lilly Pantelej"
+
+SADD apoteka:"Benu Crveni Pevac":proizvodi "lrp1" "cv2" "vic1"
+SADD apoteka:"Apoteka Mediana":proizvodi "euc1" "cv3" "vic3"
+SADD apoteka:"Galen Pharm Trg":proizvodi "lrp2" "cv5" "euc5"
+SADD apoteka:"Lilly Pobedina":proizvodi "lrp3" "cv8" "vic1"
+SADD apoteka:"Benu Delta":proizvodi "lrp4" "cv2" "euc2"
+SADD apoteka:"Lilly Pantelej":proizvodi "lrp5" "cv1" "vic3"
